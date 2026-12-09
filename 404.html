@@ -20,8 +20,21 @@
   <main>
     <h1>😎</h1>
     <p><strong>Pole!</strong> This page took a wrong turn. / Ukurasa huu haupatikani.</p>
-    <a class="ghost" href="/">Back home · Nyumbani</a>
+    <a class="ghost" id="home" href="/">Back home · Nyumbani</a>
     <a href="https://wa.me/255776777160?text=Hey%20Mr.%20Mau%20%3A)%20we%20are%20visiting%20Zanzibar%20and%20looking%20for%20a%20trusted%20driver">WhatsApp Mr. Mau</a>
   </main>
+  <script>
+    // GitHub Pages project sites live under /<repo-name>/: point "home" and the icon there.
+    (async () => {
+      const seg = location.pathname.split('/')[1];
+      if (!seg) return;
+      try {
+        const r = await fetch('/' + seg + '/index.html', { method: 'HEAD' });
+        if (!r.ok) return;
+        document.getElementById('home').href = '/' + seg + '/';
+        document.querySelector('link[rel="icon"]').href = '/' + seg + '/favicon.svg';
+      } catch (e) { /* keep "/" */ }
+    })();
+  </script>
 </body>
 </html>
